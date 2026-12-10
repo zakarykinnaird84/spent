@@ -1,0 +1,2 @@
+# GitHub Pages skips dot folders unless told; this one lets links open the Garden Sweeper app.
+include: [".well-known"]

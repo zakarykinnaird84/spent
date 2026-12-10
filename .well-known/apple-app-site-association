@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["D3QW7WP46A.space.studiostudio.dailygarden"],
+        "components": [{ "/": "/gardensweeper/" }, { "/": "/gardensweeper" }]
+      }
+    ]
+  }
+}
