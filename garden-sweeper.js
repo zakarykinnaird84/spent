@@ -278,8 +278,8 @@
 
         const y = Math.max(0, window.scrollY);
         const vh = document.documentElement.clientHeight || window.innerHeight;
-        // 0 at the top, 1 after scrolling 40% of a screen; eased so it starts and ends gently.
-        const raw = Math.min(y / (vh * 0.4), 1);
+        // 0 at the top, 1 after scrolling 90% of a screen (was 40%, slowed Dec 2026); eased so it starts and ends gently.
+        const raw = Math.min(y / (vh * 0.9), 1);
         const t = raw * raw * (3 - 2 * raw);
 
         // Dec 2026: the butterfly softly blurs and fades away in place, drifting up a little faster than
