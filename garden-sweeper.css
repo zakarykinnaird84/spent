@@ -4,7 +4,7 @@
     --gs-line: #d6d6d6;
     --gs-display: Cinzel, "Instrument Serif", Georgia, serif;
     /* How far down the first screen the plate starts (the butterfly sits over the title). */
-    --gs-plate-start: 0.2;
+    --gs-plate-start: 0.27; /* Dec 2026: was 0.2; lowered so more of the W in SWEEPER shows. */
 }
 
 /* Hero develops slowly, the way Spent's photo does (timings from styles.css).
@@ -15,6 +15,11 @@
 .gs-credit,
 .gs-badge {
     animation: nav-fade-in var(--reveal-duration) var(--reveal-ease) var(--nav-fade-delay) both;
+}
+
+/* Dec 2026: the QR card fades in with the title, not last with the menu (it used the menu's nav-fade-delay). */
+.gs-qr {
+    animation: nav-fade-in var(--text-develop-duration) var(--hero-develop-ease) var(--hero-develop-delay) both;
 }
 
 .gs-kicker,
@@ -36,6 +41,7 @@
     .gs-play,
     .gs-credit,
     .gs-badge,
+    .gs-qr,
     .gs-kicker,
     .gs-title {
         animation: none;
@@ -130,6 +136,167 @@
     z-index: 3;
 }
 
+/* Dec 2026: desktop shows a rounded QR code centred where Play now was, with the App Store badge
+   bottom right; phones show the badge where Play now was. To revert, remove this block, the phone
+   rules marked "QR swap" below, and the .gs-qr-slot in garden-sweeper.html. */
+.gs-play {
+    display: none;
+}
+
+/* Holds the card's resting size in the layout, so it can grow downward on hover without moving the title. */
+.gs-qr-slot {
+    /* QR (and hover icon) size. Dec 2026: was clamp(96px, 7.5vw, 124px). */
+    --gs-qr-size: clamp(140px, 11vw, 184px);
+    position: relative;
+    z-index: 3;
+    width: calc(var(--gs-qr-size) + 28px);
+    height: calc(var(--gs-qr-size) + 48px);
+    margin-top: clamp(24px, 4vh, 48px);
+}
+
+.gs-qr {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 14px 12px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 10px 30px -12px rgba(0, 0, 0, 0.18);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: transform 160ms ease-out;
+}
+
+.gs-qr:active {
+    transform: scale(0.97);
+}
+
+.gs-qr img {
+    display: block;
+    width: var(--gs-qr-size);
+    height: auto;
+}
+
+/* Hover: two panels fold out from the card like a triptych: the app icon and name on the left,
+   the app playing on the right. Dec 2026: it used to grow downward, then fold out to the right only.
+   To revert, remove the rules from here to .gs-qr__label and the two .gs-qr__more spans in the HTML. */
+.gs-qr__more {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 10px 30px -12px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    backface-visibility: hidden;
+    transition: transform 560ms cubic-bezier(0.32, 0.72, 0, 1), opacity 160ms ease 120ms;
+}
+
+.gs-qr__more--icon {
+    right: 100%;
+    border-radius: 24px 6px 6px 24px;
+    transform-origin: right center;
+    /* Swings out from behind the card (it was rotateY(110deg), from the front). */
+    transform: perspective(900px) rotateY(-110deg);
+}
+
+.gs-qr__more--video {
+    left: 100%;
+    border-radius: 6px 24px 24px 6px;
+    transform-origin: left center;
+    /* Swings out from behind the card (it was rotateY(-110deg), from the front). */
+    transform: perspective(900px) rotateY(110deg);
+    background: #f4f4f2;
+}
+
+/* The recording is cropped to the garden board in the middle of the screen. */
+.gs-qr__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 52%;
+}
+
+.gs-qr__app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.gs-qr__app img {
+    width: calc(var(--gs-qr-size) * 0.66);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 22.5%;
+    flex: none;
+}
+
+.gs-qr__text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    line-height: 1.1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.gs-qr__name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--night);
+}
+
+.gs-qr__sub {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-dimmed);
+}
+
+/* While open, the card's corners at both folds go tight like a spine. */
+.gs-qr {
+    transition: transform 160ms ease-out, border-radius 300ms ease;
+}
+
+.gs-qr:hover,
+.gs-qr:focus-visible {
+    border-radius: 6px;
+}
+
+.gs-qr:hover .gs-qr__more,
+.gs-qr:focus-visible .gs-qr__more {
+    transform: perspective(900px) rotateY(0deg);
+    opacity: 1;
+    transition: transform 560ms cubic-bezier(0.32, 0.72, 0, 1), opacity 120ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gs-qr,
+    .gs-qr__more {
+        transition: opacity 200ms ease !important;
+    }
+}
+
+.gs-qr__label {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--text-dimmed);
+}
+
 /* The plate: just the butterfly now (Dec 2026: the lower half was removed so the page goes straight to the app).
    It's pulled up into the first screen and hangs over the frame's bottom edge, taking up no room in the page,
    so the story starts right after the frame. To revert, put back the lower layer and aspect-ratio 3481 / 3911. */
@@ -164,8 +331,42 @@
     width: 60%;
 }
 
+/* Dec 2026: the butterfly arrives like the app's splash cut-outs: it grows from small, blurred and faded,
+   with a slight spring, then keeps a soft glow that breathes slowly.
+   To revert: animation: hero-photo-develop var(--hero-develop-duration) var(--hero-develop-ease) var(--hero-develop-delay) both; */
 .gs-layer--fly img {
-    animation: hero-photo-develop var(--hero-develop-duration) var(--hero-develop-ease) var(--hero-develop-delay) both;
+    transform-origin: 50% 55%;
+    animation:
+        gs-fly-in 1.6s cubic-bezier(0.34, 1.3, 0.64, 1) var(--hero-develop-delay) both,
+        gs-fly-glow 5s ease-in-out calc(var(--hero-develop-delay) + 1.6s) infinite alternate;
+}
+
+@keyframes gs-fly-in {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+        filter: blur(18px) drop-shadow(0 0 0 rgba(150, 175, 215, 0));
+    }
+
+    45% {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0) drop-shadow(0 0 18px rgba(150, 175, 215, 0.35));
+    }
+}
+
+@keyframes gs-fly-glow {
+    from {
+        filter: blur(0) drop-shadow(0 0 18px rgba(150, 175, 215, 0.35));
+    }
+
+    to {
+        filter: blur(0) drop-shadow(0 0 34px rgba(150, 175, 215, 0.55));
+    }
 }
 
 @keyframes gs-plate-in {
@@ -465,9 +666,24 @@
         font-size: 11px;
     }
 
+    /* No frame border on phones, so the tab line sits just under the word there. */
+    .nav-tabs .nav-tab::after {
+        bottom: -7px;
+        height: 1.5px;
+    }
+
+    /* QR swap: no QR on phones; the App Store badge sits where Play now was. */
+    .gs-qr-slot {
+        display: none;
+    }
+
     .gs-badge {
-        right: 16px;
-        bottom: 12px;
+        display: inline-flex;
+        position: relative;
+        right: auto;
+        bottom: auto;
+        margin-top: 28px;
+        transform: scale(1.15);
     }
 
     /* Phones: the phone sits near the top and the words change in place underneath it. */
@@ -517,12 +733,7 @@
     }
 }
 
-@media (max-width: 480px) {
-    /* The credit and the badge would collide: the badge goes, the frame's Play button already links to the App Store. */
-    .gs-badge {
-        display: none;
-    }
-}
+/* QR swap: the badge used to be hidden on small phones (Play now linked to the App Store instead). */
 
 @media (prefers-reduced-motion: reduce) {
     .gs-phone,

@@ -301,3 +301,33 @@
     window.addEventListener("resize", queue);
     update();
 })();
+
+// Dec 2026: the QR card's right panel plays the app while it's open (hover or keyboard focus).
+(function () {
+    const card = document.querySelector(".gs-qr");
+    const video = card && card.querySelector(".gs-qr__video");
+
+    if (!video) {
+        return;
+    }
+
+    let started = false;
+
+    const open = () => {
+        // The recording opens on an empty board, so the first open starts a few seconds in.
+        if (!started) {
+            started = true;
+            video.currentTime = 5;
+        }
+        const playing = video.play();
+        if (playing && playing.catch) {
+            playing.catch(() => {});
+        }
+    };
+    const close = () => video.pause();
+
+    card.addEventListener("mouseenter", open);
+    card.addEventListener("focus", open);
+    card.addEventListener("mouseleave", close);
+    card.addEventListener("blur", close);
+})();
