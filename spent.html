@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spent — Minimal time app for iPhone | Day, year, life</title>
+    <meta name="description" content="Spent is a calm, minimal iOS app — a mindful grid of dots for your day, year, and life. Widgets, Apple Watch, print. An object about time, not another feed.">
+    <meta name="keywords" content="Spent, time app, iPhone, iOS, Apple Watch, widget, minimal, mindful, calm, focus, life, day, year, grid, dots, countdown, analog, journal, print, object, clock, StudioStudio">
+    <meta name="author" content="StudioStudio">
+    <meta name="robots" content="index, follow">
+    <!-- Dec 2026: Spent moved here from the home page (index.html), which is Garden Sweeper now. -->
+    <link rel="canonical" href="https://studiostudio.store/spent.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-itunes-app" content="app-id=6762966405">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Spent">
+    <meta property="og:title" content="Spent — A day. A year. A life.">
+    <meta property="og:description" content="A calm, minimal iOS app that visualises your day, year, and life as a grid of dots. Widgets, Apple Watch, and print.">
+    <meta property="og:url" content="https://studiostudio.store/spent.html">
+    <meta property="og:image" content="https://studiostudio.store/images/Spent-by-StudioStudio.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Spent — A day. A year. A life. A minimal time app by StudioStudio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Spent — A day. A year. A life.">
+    <meta name="twitter:description" content="A calm, minimal iOS app that visualises your day, year, and life as a grid of dots.">
+    <meta name="twitter:image" content="https://studiostudio.store/images/Spent-by-StudioStudio.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": "Spent",
+                "url": "https://studiostudio.store/spent.html",
+                "description": "A calm, minimal iOS app — a mindful grid of dots for your day, year, and life.",
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "StudioStudio"
+                }
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Spent",
+                "operatingSystem": "iOS",
+                "applicationCategory": "LifestyleApplication",
+                "description": "A minimal time app for iPhone and Apple Watch. Visualise your day, year, and life as a grid of dots. Home screen widgets and print.",
+                "downloadUrl": "https://apps.apple.com/app/id6762966405",
+                "offers": {
+                    "@type": "Offer",
+                    "url": "https://apps.apple.com/app/id6762966405"
+                },
+                "author": {
+                    "@type": "Person",
+                    "name": "Zakary Kinnaird"
+                },
+                "keywords": "clock, mindful, focus, widget, calm, minimal, object, print, countdown, grid, dots, life, analog, journal, time, Apple Watch"
+            }
+        ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="icon" href="images/favicon/favicon.ico" sizes="48x48">
+    <link rel="icon" href="images/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="96x96" href="images/favicon/favicon-96x96.png">
+    <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="images/favicon/site.webmanifest">
+    <script>
+        (function () {
+            var height = Math.round(window.innerHeight);
+
+            document.documentElement.style.setProperty("--top-screen-height", height + "px");
+            if (height <= 700) {
+                document.documentElement.classList.add("compact-top");
+            }
+
+            try {
+                if (sessionStorage.getItem("spent-nav-intro-seen")) {
+                    document.documentElement.classList.add("nav-intro-seen");
+                }
+            } catch (error) {}
+        })();
+    </script>
+</head>
+<body>
+    <div class="page" data-node-id="585:6584">
+        <div class="top-screen">
+            <header class="menu" data-node-id="579:6534">
+                <!-- Dec 2026: tabs to switch between the apps. To revert, put back the four links (Spent, spacer, About, Download). -->
+                <nav class="nav nav--apps" aria-label="Primary" data-node-id="579:6535">
+                    <span class="nav-brand">StudioStudio</span>
+                    <span class="nav-tabs"><a href="/" class="nav-tab">Garden Sweeper</a><a href="spent.html" class="nav-tab" aria-current="page">Spent</a></span>
+                    <span class="nav-end">
+                        <a href="about.html" class="nav-tab">About</a>
+                        <a href="https://apps.apple.com/app/id6762966405" class="nav-tab nav-tab--strong">Download</a>
+                    </span>
+                </nav>
+            </header>
+
+            <div class="home-frame" data-node-id="579:6540">
+                <section class="hero" data-node-id="579:6541">
+                    <div class="hero-media is-developing">
+                        <img
+                            class="hero-image"
+                            src="images/hero.webp"
+                            alt="Spent on iPhone, on a wooden desk with everyday objects"
+                            width="3284"
+                            height="2174"
+                            fetchpriority="high"
+                        >
+                        <span class="hero-develop" aria-hidden="true"></span>
+                    </div>
+                </section>
+
+                <section class="title-row">
+                    <h1 class="title" data-node-id="579:6542">Spent.</h1>
+                    <a
+                        href="https://apps.apple.com/app/id6762966405"
+                        class="app-store-badge"
+                        aria-label="Download on the App Store"
+                        data-node-id="579:6544"
+                    >
+                        <span class="app-store-badge__icon" aria-hidden="true">
+                            <img src="assets/apple-logo.svg" alt="">
+                        </span>
+                        <span class="app-store-badge__copy">
+                            <span class="app-store-badge__line">Download on the</span>
+                            <span class="app-store-badge__store">App Store</span>
+                        </span>
+                    </a>
+                </section>
+            </div>
+        </div>
+
+        <main class="story">
+            <section id="about" class="story-intro">
+                <p class="story-line">A day.</p>
+                <p class="story-line">A year.</p>
+                <p class="story-line">A life.</p>
+            </section>
+
+            <section class="story-block">
+                <div class="story-media">
+                    <img
+                        class="story-image"
+                        src="images/story/check-in.webp"
+                        alt="Spent on a desk beneath a monitor stand"
+                        width="2000"
+                        height="1333"
+                        loading="lazy"
+                    >
+                    <span class="story-develop" aria-hidden="true"></span>
+                </div>
+                <div class="story-copy">
+                    <p class="story-line story-line--lead">Check in.</p>
+                    <p class="story-line">The morning.</p>
+                    <p class="story-line">The afternoon.</p>
+                    <p class="story-line">Late at night.</p>
+                    <p class="story-line story-line--close">Time moves<br>without us</p>
+                </div>
+            </section>
+
+            <section class="story-block">
+                <div class="story-media">
+                    <img
+                        class="story-image"
+                        src="images/story/beside-you.webp"
+                        alt="Spent on iPad on a desk in sunlight"
+                        width="2000"
+                        height="1333"
+                        loading="lazy"
+                    >
+                    <span class="story-develop" aria-hidden="true"></span>
+                </div>
+                <div class="story-copy">
+                    <p class="story-line story-line--lead">Place it down<br>beside you</p>
+                    <p class="story-line">On your desk.</p>
+                    <p class="story-line">On your wall.</p>
+                    <p class="story-line">Beside you<br>while you sleep.</p>
+                    <p class="story-line story-line--close">Always there.<br>Always present.</p>
+                </div>
+            </section>
+
+            <section class="story-block">
+                <div class="story-media">
+                    <img
+                        class="story-image"
+                        src="images/story/print-it.webp"
+                        alt="Apple Watch on a wrist in soft light"
+                        width="2000"
+                        height="1333"
+                        loading="lazy"
+                    >
+                    <span class="story-develop" aria-hidden="true"></span>
+                </div>
+                <div class="story-copy">
+                    <p class="story-line story-line--lead">Print it.</p>
+                    <p class="story-line">Mark it.</p>
+                    <p class="story-line">Fill it up.</p>
+                    <p class="story-line story-line--close">Time moves on.</p>
+                </div>
+            </section>
+
+            <section class="story-block story-block--last">
+                <div class="story-media">
+                    <img
+                        class="story-image"
+                        src="images/story/quiet-moment.webp"
+                        alt="A printed year calendar pinned to a white wall"
+                        width="2000"
+                        height="1333"
+                        loading="lazy"
+                    >
+                    <span class="story-develop" aria-hidden="true"></span>
+                </div>
+                <div class="story-copy">
+                    <p class="story-line story-line--close">A quiet moment.<br>A silent reminder.<br>Time as an object.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="site-footer__credit">
+                <p class="site-footer__text">An object by StudioStudio</p>
+            </div>
+            <div class="site-footer__closing">
+                <div class="site-footer__title-row">
+                    <p class="title site-footer__title">Spent.</p>
+                    <a
+                        href="https://apps.apple.com/app/id6762966405"
+                        class="app-store-badge"
+                        aria-label="Download on the App Store"
+                    >
+                        <span class="app-store-badge__icon" aria-hidden="true">
+                            <img src="assets/apple-logo.svg" alt="">
+                        </span>
+                        <span class="app-store-badge__copy">
+                            <span class="app-store-badge__line">Download on the</span>
+                            <span class="app-store-badge__store">App Store</span>
+                        </span>
+                    </a>
+                </div>
+                <nav class="site-footer__legal-nav" aria-label="Legal">
+                    <a href="terms.html" class="site-footer__legal-link site-footer__legal-link--terms">Terms</a>
+                    <a href="privacy.html" class="site-footer__legal-link site-footer__legal-link--privacy">Privacy Policy</a>
+                </nav>
+            </div>
+        </footer>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

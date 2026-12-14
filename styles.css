@@ -995,7 +995,7 @@ html.compact-top .title-row {
     min-height: calc(var(--title-size) + var(--section-gap) + var(--menu-padding) * 2);
 }
 /* App tabs (Dec 2026): StudioStudio on the left, the apps in the middle, About and Download on the right.
-   To revert, remove this block and put back the four nav links in index.html and about.html. */
+   To revert, remove this block and put back the four nav links in spent.html (was index.html) and about.html. */
 .nav--apps {
     grid-template-columns: 1fr auto 1fr;
 }

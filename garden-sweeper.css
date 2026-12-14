@@ -138,7 +138,7 @@
 
 /* Dec 2026: desktop shows a rounded QR code centred where Play now was, with the App Store badge
    bottom right; phones show the badge where Play now was. To revert, remove this block, the phone
-   rules marked "QR swap" below, and the .gs-qr-slot in garden-sweeper.html. */
+   rules marked "QR swap" below, and the .gs-qr-slot in index.html. */
 .gs-play {
     display: none;
 }
