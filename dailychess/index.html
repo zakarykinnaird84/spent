@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Last Move: Daily Chess</title>
+<meta name="description" content="One position a day from a real game of chess. Find the mate.">
+<meta property="og:title" content="Last Move: Daily Chess">
+<meta property="og:description" content="One position from a real game. Can you find the mate?">
+<meta property="og:image" content="https://studiostudio.store/dailychess/poster.jpg">
+<!-- Shows the app's banner in Safari once the App Store ID is known: <meta name="apple-itunes-app" content="app-id=APP_STORE_ID"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1E1E1E; --soft: rgba(30,30,30,.58); --paper: #F3F3F1; --red: #F4244B; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100svh; background: var(--paper); color: var(--ink);
+         font-family: "Instrument Serif", Georgia, serif; display: flex; align-items: center; justify-content: center;
+         padding: 32px 22px calc(32px + env(safe-area-inset-bottom)); }
+  main { width: 100%; max-width: 380px; text-align: center; }
+  .date { font: 600 11px/1 -apple-system, system-ui, sans-serif; letter-spacing: .22em; color: var(--soft); text-transform: uppercase; }
+  .poster { display: block; margin: 22px auto 26px; width: 230px; aspect-ratio: 2 / 3; object-fit: cover;
+            background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.12); transform: rotate(-2.5deg); }
+  .name { font-family: "Cinzel Decorative", serif; color: var(--red); font-size: 15px; letter-spacing: .04em; }
+  h1 { margin-top: 8px; font-weight: 400; font-size: 40px; line-height: 1.05; }
+  p { margin-top: 10px; font-size: 19px; font-style: italic; color: var(--soft); }
+  .btn { display: block; margin-top: 26px; padding: 18px; border-radius: 999px; background: #1E1E1E; color: #fff;
+         font: 500 18px -apple-system, system-ui, sans-serif; text-decoration: none; }
+  .small { margin-top: 14px; font: 500 14px -apple-system, system-ui, sans-serif; color: var(--soft); }
+  .small a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <div class="date" id="date">Today's puzzle</div>
+  <img class="poster" src="poster.jpg" alt="A poster of a chess game's final position, Keres v Fischer, Bled 1959">
+  <div class="name">Last Move</div>
+  <h1 id="title">Find the missing mate</h1>
+  <p>One position a day from a real game of chess. The mate is yours to find.</p>
+  <!-- Once the app is listed, make this a link: <a class="btn" href="APP_STORE_LINK">Play today's puzzle</a> -->
+  <div class="btn" id="get">Coming soon to the App Store</div>
+  <a class="small" id="open" href="dailychess://" style="display:block">Already have it? Open the app</a>
+  <div class="small"><a href="support/">Support</a> · <a href="privacy/">Privacy</a> · <a href="terms/">Terms</a></div>
+</main>
+<script>
+  // A day's link is ?d=yyyy-MM-dd: show that day, and dare the visitor to find it too.
+  const q = new URLSearchParams(location.search);
+  const m = (q.get('d') || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  // A plain invite carries the friend's name.
+  const inviter = (q.get('from') || '').trim().slice(0, 24);
+  if (!m && inviter) {
+    document.getElementById('title').textContent = inviter + ' invited you to play';
+    document.getElementById('open').href = 'dailychess://invite?from=' + encodeURIComponent(inviter);
+  }
+  if (m) {
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    document.getElementById('date').textContent =
+      d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    document.getElementById('title').textContent = 'A friend found this mate. Can you?';
+    // A challenge carries their time (in hundredths) and maybe their name.
+    const beat = parseInt(q.get('beat') || '', 10);
+    if (beat > 0) {
+      const s = Math.floor(beat / 100), t = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+      const who = inviter || 'A friend';
+      document.getElementById('title').textContent = who + ' found the mate in ' + t + '. Can you beat it?';
+    }
+    // The same day (and dare) in the app, for anyone who has it.
+    document.getElementById('open').href = 'dailychess://d/' + m[0] + location.search;
+  }
+</script>
+</body>
+</html>
