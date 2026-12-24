@@ -1088,3 +1088,119 @@ html.compact-top .title-row {
         gap: 16px;
     }
 }
+
+/* App switcher (Dec 2026): the apps' icons in one rounded bar, the one you're on in a white pill. Between pages the pill
+   slides to the app you picked (view transitions; other browsers just change page). It replaced the plain word tabs
+   (.nav-tabs above). */
+@view-transition {
+    navigation: auto;
+}
+
+.menu:has(.nav-apps) {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.nav-apps {
+    justify-self: center;
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.055);
+}
+
+.nav-app {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px 0 5px;
+    border-radius: 999px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: none;
+    color: rgba(0, 0, 0, 0.55);
+    transition: color 160ms ease, background-color 160ms ease, transform 160ms ease-out;
+}
+
+.nav-app img {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    border-radius: 26%;
+}
+
+.nav-app span {
+    position: relative;
+}
+
+.nav-app[aria-current="page"] {
+    color: #111111;
+}
+
+.nav-app:active {
+    transform: scale(0.97);
+}
+
+.nav-app__pill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.1);
+    view-transition-name: app-pill;
+}
+
+::view-transition-group(app-pill) {
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .nav-app:not([aria-current]):hover {
+        color: #111111;
+        background: rgba(0, 0, 0, 0.05);
+    }
+}
+
+.site-footer__text a {
+    color: inherit;
+}
+
+/* Phones: the other apps show as icons only. About moves to the footer line there. */
+@media (max-width: 640px) {
+    .nav-apps {
+        justify-self: start;
+    }
+
+    .nav-app {
+        height: 40px;
+    }
+
+    .nav-app img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .nav-app:not([aria-current]) {
+        width: 40px;
+        padding: 0 5px;
+    }
+
+    .nav-app:not([aria-current]) span {
+        display: none;
+    }
+
+    .nav--apps:has(.nav-app[aria-current]) .nav-end .nav-tab:first-child {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+}

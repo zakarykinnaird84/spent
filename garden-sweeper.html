@@ -2,14 +2,220 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Dec 2026: Garden Sweeper moved to the home page. This old address forwards there, so earlier links keep working. -->
-    <title>Garden Sweeper</title>
-    <link rel="canonical" href="https://studiostudio.store/">
-    <meta name="robots" content="noindex">
-    <meta http-equiv="refresh" content="0; url=/">
-    <script>location.replace("/" + location.search + location.hash);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Sweeper — A calm daily puzzle for iPhone and iPad</title>
+    <meta name="description" content="Garden Sweeper is a calm, Minesweeper-style daily puzzle. Uncover one garden a day, the same for everyone, drawn from 1705 botanical engravings by Maria Sibylla Merian.">
+    <meta name="keywords" content="Garden Sweeper, Minesweeper, Minesweeper-style puzzle, mine sweeper, daily puzzle, logic puzzle, number puzzle, calm game, garden game, iPhone, iPad, StudioStudio">
+    <meta name="author" content="StudioStudio">
+    <meta name="robots" content="index, follow">
+    <!-- Dec 2026: Last Move is the home page now; Garden Sweeper is back at its own address. -->
+    <link rel="canonical" href="https://studiostudio.store/garden-sweeper.html">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-itunes-app" content="app-id=6845233120">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Garden Sweeper">
+    <meta property="og:title" content="Garden Sweeper — A garden a day">
+    <meta property="og:description" content="A calm, Minesweeper-style daily puzzle. Find the flowers without disturbing the stones.">
+    <meta property="og:url" content="https://studiostudio.store/garden-sweeper.html">
+    <!-- Dec 2026: share picture (two phones, the title and the App Store badge). It was gardensweeper/garden.jpg. -->
+    <meta property="og:image" content="https://studiostudio.store/images/garden-sweeper/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="800">
+    <meta property="og:image:alt" content="Garden Sweeper on two iPhones, among botanical engravings, with a Download on the App Store badge">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://studiostudio.store/images/garden-sweeper/share.jpg">
+    <!-- Like Spent: tells search engines this page is about an iPhone app (the Smart App Banner above shows it in Safari once the app is live). -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "name": "Garden Sweeper",
+                "url": "https://studiostudio.store/garden-sweeper.html",
+                "description": "A calm daily puzzle. Uncover one garden a day, the same for everyone.",
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "StudioStudio"
+                }
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": "Garden Sweeper: Daily Puzzle",
+                "operatingSystem": "iOS",
+                "applicationCategory": "GameApplication",
+                "description": "A calm, Minesweeper-style daily puzzle for iPhone and iPad. Uncover one garden a day, the same for everyone, drawn from 1705 botanical engravings by Maria Sibylla Merian.",
+                "image": "https://studiostudio.store/images/garden-sweeper/share.jpg",
+                "downloadUrl": "https://apps.apple.com/app/id6845233120",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD",
+                    "url": "https://apps.apple.com/app/id6845233120"
+                },
+                "author": {
+                    "@type": "Organization",
+                    "name": "StudioStudio"
+                },
+                "keywords": "Minesweeper, Minesweeper-style, mine sweeper, daily puzzle, logic puzzle, garden, calm, botanical, Merian, iPhone, iPad"
+            }
+        ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Cinzel&family=Cinzel+Decorative&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="garden-sweeper.css?v=14">
+    <!-- Dec 2026: Garden Sweeper's own icon (from the app icon). To revert, point these back to images/favicon/. -->
+    <link rel="icon" href="images/garden-sweeper/favicon.ico" sizes="48x48">
+    <link rel="icon" href="images/garden-sweeper/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="images/garden-sweeper/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="images/garden-sweeper/apple-touch-icon.png">
+    <script>
+        (function () {
+            var height = Math.round(window.innerHeight);
+            document.documentElement.style.setProperty("--top-screen-height", height + "px");
+            if (height <= 700) {
+                document.documentElement.classList.add("compact-top");
+            }
+        })();
+    </script>
 </head>
 <body>
-    <p><a href="/">Garden Sweeper has moved to the home page.</a></p>
+    <div class="page">
+        <div class="top-screen gs-top">
+            <header class="menu">
+                <nav class="nav nav--apps" aria-label="Primary">
+                    <span class="nav-brand">StudioStudio</span>
+                    <span class="nav-apps"><a href="/" class="nav-app" aria-label="Last Move"><img src="/images/apps/last-move.webp" alt="" width="48" height="48"><span>Last Move</span></a><a href="/garden-sweeper.html" class="nav-app" aria-current="page" aria-label="Garden Sweeper"><i class="nav-app__pill"></i><img src="/images/apps/garden-sweeper.webp" alt="" width="48" height="48"><span>Garden Sweeper</span></a><a href="/spent.html" class="nav-app" aria-label="Spent"><img src="/images/apps/spent.webp" alt="" width="48" height="48"><span>Spent</span></a></span>
+                    <span class="nav-end">
+                        <a href="about.html" class="nav-tab">About</a>
+                        <a href="https://apps.apple.com/app/id6845233120" class="nav-tab nav-tab--strong">Download</a>
+                    </span>
+                </nav>
+            </header>
+
+            <section class="gs-frame">
+                <p class="gs-kicker">Metamorphosis Insectorum Surinamensium</p>
+                <h1 class="gs-title">Garden<br>Sweeper</h1>
+                <a class="gs-play" href="https://apps.apple.com/app/id6845233120">Play now</a>
+                <div class="gs-qr-slot">
+                    <!-- Dec 2026: on desktop a QR code sits centred where Play now was, so people can scan it with their phone.
+                         The slot keeps the space fixed, so the card can grow on hover without moving the title. -->
+                    <a class="gs-qr" href="https://apps.apple.com/app/id6845233120" aria-label="Scan to download Garden Sweeper on the App Store">
+                        <img src="images/garden-sweeper/qr-app-store.svg" alt="QR code for Garden Sweeper on the App Store" width="184" height="184">
+                        <span class="gs-qr__label">Scan to download</span>
+                        <!-- Shown on hover: the app's icon and name, folding out on the left. -->
+                        <span class="gs-qr__more gs-qr__more--icon" aria-hidden="true">
+                            <span class="gs-qr__app">
+                                <img src="images/garden-sweeper/app-icon-256.png" alt="" width="184" height="184">
+                                <span class="gs-qr__text">
+                                    <span class="gs-qr__name">Garden Sweeper</span>
+                                    <span class="gs-qr__sub">iPhone &amp; iPad</span>
+                                </span>
+                            </span>
+                        </span>
+                        <!-- Shown on hover: the app playing, folding out on the right. -->
+                        <span class="gs-qr__more gs-qr__more--video" aria-hidden="true">
+                            <video class="gs-qr__video" src="images/garden-sweeper/story.mp4" muted loop playsinline preload="none"></video>
+                        </span>
+                    </a>
+                </div>
+                <p class="gs-credit">Ill. by Maria Sibylla Merian, 1705</p>
+                <a href="https://apps.apple.com/app/id6845233120" class="app-store-badge gs-badge" aria-label="Download on the App Store">
+                    <span class="app-store-badge__icon" aria-hidden="true">
+                        <img src="assets/apple-logo.svg" alt="">
+                    </span>
+                    <span class="app-store-badge__copy">
+                        <span class="app-store-badge__line">Download on the</span>
+                        <span class="app-store-badge__store">App Store</span>
+                    </span>
+                </a>
+            </section>
+        </div>
+
+        <!-- The plate, in two layers: the butterfly sits over the title and flies up as you scroll;
+             the lizard and fruit below rise to meet the reader and develop from sepia, like Spent's photos. -->
+        <div class="gs-plate" aria-hidden="true">
+            <div class="gs-layer gs-layer--fly">
+                <img
+                    src="images/garden-sweeper/butterfly-1x.webp"
+                    srcset="images/garden-sweeper/butterfly-1x.webp 1044w, images/garden-sweeper/butterfly-2x.webp 2089w"
+                    sizes="60vw"
+                    alt=""
+                    width="1044"
+                    height="876"
+                    fetchpriority="high"
+                >
+            </div>
+        </div>
+
+        <main class="story gs-story">
+            <!-- Dec 2026: the lower half of the plate and "A garden. A day. A puzzle." were removed so the page goes straight to the app. -->
+            <!-- Dec 2026: the phone and words stay pinned while you scroll; each step blurs into the next in place.
+                 To revert, put back the four gs-block sections (a phone beside each block of words). -->
+            <div class="gs-scrolly">
+                <div class="gs-stage">
+                    <div class="gs-words gs-words--left">
+                        <div class="story-copy gs-copy is-on" data-step="0">
+                            <p class="gs-step__num">01</p>
+                            <p class="story-line gs-line">Uncover the garden.</p>
+                        </div>
+                        <div class="story-copy gs-copy" data-step="2">
+                            <p class="gs-step__num">03</p>
+                            <p class="story-line gs-line">Race everyone today.</p>
+                        </div>
+                    </div>
+                    <div class="gs-stage__phone">
+                        <div class="gs-phone">
+                        <!-- Dec 2026: one video for steps 1–3 (uncover 0–12.5s, bloom 12.5–22s, compare 22–28.5s); scrolling scrubs it,
+                             and it plays on its own when you stop. To revert, recut one clip per step from the recording (1.5–14s, 38–47.5s, 47.5–54s). -->
+                        <video class="gs-screen gs-story-video is-on" data-steps="0 1 2" data-segments="0 12.5 22 28.5" src="images/garden-sweeper/story.mp4" poster="images/garden-sweeper/clip-uncover.jpg" width="600" height="1304" muted playsinline preload="auto" aria-label="Garden Sweeper being played: tapping open the board, the garden blooming, then everyone's times"></video>
+                        <span class="gs-ff" aria-hidden="true"><svg viewBox="0 0 24 14" width="22" height="13"><path d="M1 1.5v11l9.5-5.5zM12 1.5v11l9.5-5.5z" fill="currentColor"/></svg></span>
+                        <img class="gs-screen" data-step="3" src="images/garden-sweeper/album.webp" alt="A stamp of the day's garden and this week's set of stamps" width="800" height="1739" loading="lazy">
+                        </div>
+                        <div class="gs-dots" aria-hidden="true"><span class="gs-dot is-on" data-step="0"><i class="gs-dot__fill"></i></span><span class="gs-dot" data-step="1"><i class="gs-dot__fill"></i></span><span class="gs-dot" data-step="2"><i class="gs-dot__fill"></i></span><span class="gs-dot" data-step="3"><i class="gs-dot__fill"></i></span></div>
+                    </div>
+                    <div class="gs-words gs-words--right">
+                        <div class="story-copy gs-copy" data-step="1">
+                            <p class="gs-step__num">02</p>
+                            <p class="story-line gs-line">Watch it bloom.</p>
+                        </div>
+                        <div class="story-copy gs-copy" data-step="3">
+                            <p class="gs-step__num">04</p>
+                            <p class="story-line gs-line">Keep a stamp a day.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="site-footer__credit">
+                <p class="site-footer__text"><a href="/about.html">A game by StudioStudio</a></p>
+            </div>
+            <div class="site-footer__closing">
+                <div class="site-footer__title-row">
+                    <p class="title site-footer__title">Garden Sweeper.</p>
+                    <a href="https://apps.apple.com/app/id6845233120" class="app-store-badge" aria-label="Download on the App Store">
+                        <span class="app-store-badge__icon" aria-hidden="true">
+                            <img src="assets/apple-logo.svg" alt="">
+                        </span>
+                        <span class="app-store-badge__copy">
+                            <span class="app-store-badge__line">Download on the</span>
+                            <span class="app-store-badge__store">App Store</span>
+                        </span>
+                    </a>
+                </div>
+                <nav class="site-footer__legal-nav" aria-label="Legal">
+                    <a href="gardensweeper/terms/" class="site-footer__legal-link site-footer__legal-link--terms">Terms</a>
+                    <a href="gardensweeper/privacy/" class="site-footer__legal-link site-footer__legal-link--privacy">Privacy Policy</a>
+                </nav>
+            </div>
+        </footer>
+    </div>
+    <script src="main.js"></script>
+    <script src="garden-sweeper.js?v=4"></script>
 </body>
 </html>

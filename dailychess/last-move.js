@@ -1,8 +1,8 @@
 // Last Move page: the first screen's board and hand, and friends' links. The phone below uses garden-sweeper.js.
 
-// Turn this on when the app is live on the App Store: "Play now", Download and the badges then link to it.
-// Until then they don't pretend: Play now scrolls down to the app playing, and the badges say it's coming.
-const LIVE = false;
+// On (Dec 24, 2026): "Play now", Download and the badges link to the App Store.
+// Off: Play now scrolls down to the app playing, and the badges say "Coming soon to the App Store".
+const LIVE = true;
 const STORE = "https://apps.apple.com/app/id6850455709";
 
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -38,7 +38,7 @@ window.addEventListener("resize", () => {
             }
 
             const square = new Image();
-            square.src = `art/square-${((col + half) * 2 + row + 1) % 2 + 1}.webp`;
+            square.src = `/dailychess/art/square-${((col + half) * 2 + row + 1) % 2 + 1}.webp`;
             square.alt = "";
             square.className = "lm-square";
             square.style.left = `calc(var(--u) * ${col * 133 - 63})`;
@@ -115,7 +115,7 @@ window.addEventListener("resize", () => {
             await wait(3400);
             await whenSeen();
             await take();
-            piece.src = `art/piece-${pieces[next % pieces.length]}.webp`;
+            piece.src = `/dailychess/art/piece-${pieces[next % pieces.length]}.webp`;
             await piece.decode().catch(() => {});
             await wait(250);
             await place();

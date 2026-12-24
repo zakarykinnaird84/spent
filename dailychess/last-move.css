@@ -21,16 +21,12 @@
     animation: nav-fade-in 0.9s var(--lm-ease) 0.2s both;
 }
 
-.nav-tabs .nav-tab::after {
-    bottom: -7px;
-}
-
 /* The name: each letter comes up out of a blur, one after the other. */
 .lm-name {
     position: relative;
     z-index: 1;
     flex: none;
-    margin-top: calc(var(--u) * -34);
+    margin-top: calc(var(--u) * -12);
     font-family: "Cinzel Decorative", Cinzel, Georgia, serif;
     font-weight: 400;
     font-size: calc(var(--u) * 325);
@@ -69,7 +65,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: calc(var(--top-screen-height, 100svh) * 0.5 + var(--u) * 217);
+    top: calc(var(--top-screen-height, 100svh) * 0.5 + var(--u) * 235);
     height: 0;
 }
 
@@ -132,7 +128,7 @@
     position: absolute;
     z-index: 5;
     left: 50%;
-    top: calc(var(--top-screen-height, 100svh) * 0.5 + var(--u) * 297);
+    top: calc(var(--top-screen-height, 100svh) * 0.5 + var(--u) * 315);
     translate: -50% -50%;
     padding: 0 max(30px, calc(var(--u) * 48));
     height: max(54px, calc(var(--u) * 85));
@@ -213,35 +209,26 @@
 .lm-footer .site-footer__legal-link:nth-child(1) { grid-column: 1; justify-self: start; }
 .lm-footer .site-footer__legal-link:nth-child(2) { grid-column: 2; justify-self: center; }
 
-/* Phones: the name goes on two lines, and the scene is drawn bigger than the screen's width. */
+/* Phones: the name still runs on one line, edge to edge, and the scene is drawn bigger than the screen's width. */
 @media (max-width: 768px) {
     .lm-top {
-        --u: min(100vw / 820, var(--top-screen-height, 100svh) / 1560);
+        --u: min(100vw / 700, var(--top-screen-height, 100svh) / 1330);
     }
 
     .lm-name {
-        align-self: flex-start;
-        margin-top: 0;
-        font-size: min(29vw, 16svh);
-        line-height: 0.98;
+        margin-top: 2vw;
+        font-size: 17vw;
     }
-
-    .lm-name br { display: inline; }
 
     .lm-tagline {
-        right: auto;
-        left: 0.4em;
-        margin-top: 14px;
+        margin-top: 0;
+        white-space: nowrap;
         letter-spacing: 0.2em;
         word-spacing: 0.2em;
-        white-space: nowrap;
     }
 
-    /* Three app names fill a phone's menu, so About stays on the other pages. */
-    .lm-top .nav-end .nav-tab:first-child { display: none; }
-
-    .lm-scene { top: 66%; }
-    .lm-play { top: calc(66% + var(--u) * 100); }
+    .lm-scene { top: 56%; }
+    .lm-play { top: calc(56% + var(--u) * 100); }
 
     .lm-badge {
         right: auto;
@@ -260,10 +247,6 @@
     }
 
     .lm-footer .site-footer__legal-nav { font-size: 11px; }
-}
-
-@media (min-width: 769px) {
-    .lm-name br { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
