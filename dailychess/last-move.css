@@ -1,0 +1,272 @@
+/* Last Move page. Shares the reset, nav, badge and footer from styles.css,
+   and the pinned phone and words from garden-sweeper.css. */
+
+:root {
+    --background: #f3f3f3;
+    --polaroid-text: #f3f3f3;
+    --lm-red: #f4244b;
+    --lm-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    /* One unit is one pixel of the 1862 x 1190 mockup, so the whole first screen scales together. */
+    --u: min(100vw / 1862, var(--top-screen-height, 100svh) / 1190);
+}
+
+.lm-top.top-screen {
+    position: relative;
+    min-height: 480px;
+}
+
+.lm-top .menu {
+    position: relative;
+    z-index: 6;
+    animation: nav-fade-in 0.9s var(--lm-ease) 0.2s both;
+}
+
+.nav-tabs .nav-tab::after {
+    bottom: -7px;
+}
+
+/* The name: each letter comes up out of a blur, one after the other. */
+.lm-name {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    margin-top: calc(var(--u) * -34);
+    font-family: "Cinzel Decorative", Cinzel, Georgia, serif;
+    font-weight: 400;
+    font-size: calc(var(--u) * 325);
+    line-height: 1.12;
+    white-space: nowrap;
+    color: var(--lm-red);
+}
+
+.lm-name span {
+    display: inline-block;
+    animation: lm-letter 0.9s var(--lm-ease) calc(0.1s + var(--i) * 60ms) both;
+}
+
+@keyframes lm-letter {
+    from { opacity: 0; transform: translateY(0.12em); filter: blur(14px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+.lm-tagline {
+    position: absolute;
+    right: 0.6em;
+    top: 100%;
+    margin-top: calc(var(--u) * -20);
+    font-family: "Helvetica Neue", Helvetica, Inter, sans-serif;
+    font-size: max(11px, calc(var(--u) * 30));
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: 0.24em;
+    word-spacing: 0.5em;
+    text-transform: uppercase;
+    animation: nav-fade-in 1s var(--lm-ease) 0.9s both;
+}
+
+/* The scene: three rows of squares, the piece, and the hand. All placed from the middle of the board. */
+.lm-scene {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--top-screen-height, 100svh) * 0.5 + var(--u) * 217);
+    height: 0;
+}
+
+.lm-squares {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    will-change: transform;
+}
+
+.lm-square {
+    position: absolute;
+    max-width: none;
+    width: calc(var(--u) * 127);
+    height: calc(var(--u) * 116);
+    object-fit: fill;
+    animation: lm-square 0.5s var(--lm-ease) var(--d, 0s) both;
+}
+
+@keyframes lm-square {
+    from { opacity: 0; clip-path: inset(0 100% 100% 0); }
+    to { opacity: 0.86; clip-path: inset(0 0 0 0); }
+}
+
+.lm-piece,
+.lm-arm {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.lm-piece {
+    z-index: 2;
+    width: calc(var(--u) * 232);
+    margin-left: calc(var(--u) * -118);
+    margin-top: calc(var(--u) * -222);
+    filter: drop-shadow(0 calc(var(--u) * 7) calc(var(--u) * 13) rgba(0, 0, 0, 0.16));
+}
+
+.lm-arm {
+    z-index: 3;
+    width: calc(var(--u) * 1240);
+    margin-left: calc(var(--u) * -1098);
+    margin-top: calc(var(--u) * -585);
+    /* The fingertips. */
+    transform-origin: 88% 87%;
+    transform: translate(calc(var(--u) * -342), calc(var(--u) * 212)) rotate(6deg);
+    filter: drop-shadow(0 calc(var(--u) * 12) calc(var(--u) * 22) rgba(0, 0, 0, 0.14));
+}
+
+.lm-away {
+    will-change: transform, opacity;
+}
+
+.lm-play {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: calc(var(--top-screen-height, 100svh) * 0.5 + var(--u) * 297);
+    translate: -50% -50%;
+    padding: 0 max(30px, calc(var(--u) * 48));
+    height: max(54px, calc(var(--u) * 85));
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: #111111;
+    color: #ffffff;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: max(17px, calc(var(--u) * 26));
+    font-weight: 500;
+    white-space: nowrap;
+    transition: transform 160ms ease-out, background-color 200ms ease;
+    animation: nav-fade-in 0.8s var(--lm-ease) 1.4s both;
+}
+
+.lm-play:active {
+    transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .lm-play:hover { background: #2b2b2b; }
+}
+
+.app-store-badge {
+    width: auto;
+    padding-right: 10px;
+}
+
+.app-store-badge__line {
+    white-space: nowrap;
+}
+
+.lm-badge {
+    scale: clamp(1.1, calc(100vw / 1330px), 1.45);
+    transform-origin: right bottom;
+    position: absolute;
+    z-index: 5;
+    right: var(--page-padding);
+    bottom: max(24px, calc(var(--u) * 70));
+    animation: nav-fade-in 0.8s var(--lm-ease) 1.6s both;
+}
+
+/* A friend's link: who sent it and the time to beat, bottom left. */
+.lm-dare {
+    position: absolute;
+    z-index: 5;
+    left: var(--page-padding);
+    bottom: max(24px, calc(var(--u) * 60));
+    max-width: min(24em, 60vw);
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: clamp(20px, 2vw, 32px);
+    line-height: 1.1;
+    animation: nav-fade-in 0.8s var(--lm-ease) 1.6s both;
+}
+
+.lm-dare a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 0;
+    font: 500 14px/1.2 Inter, -apple-system, sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+/* The story: five steps, where the garden has four. */
+.lm-story .gs-scrolly {
+    height: calc(100svh + 5 * 75svh);
+}
+
+/* Footer: the name in its own letters. */
+.lm-footer .site-footer__title {
+    font-family: "Cinzel Decorative", Cinzel, Georgia, serif;
+    color: var(--lm-red);
+    animation: none;
+}
+
+.lm-footer .site-footer__legal-link:nth-child(1) { grid-column: 1; justify-self: start; }
+.lm-footer .site-footer__legal-link:nth-child(2) { grid-column: 2; justify-self: center; }
+
+/* Phones: the name goes on two lines, and the scene is drawn bigger than the screen's width. */
+@media (max-width: 768px) {
+    .lm-top {
+        --u: min(100vw / 820, var(--top-screen-height, 100svh) / 1560);
+    }
+
+    .lm-name {
+        align-self: flex-start;
+        margin-top: 0;
+        font-size: min(29vw, 16svh);
+        line-height: 0.98;
+    }
+
+    .lm-name br { display: inline; }
+
+    .lm-tagline {
+        right: auto;
+        left: 0.4em;
+        margin-top: 14px;
+        letter-spacing: 0.2em;
+        word-spacing: 0.2em;
+        white-space: nowrap;
+    }
+
+    /* Three app names fill a phone's menu, so About stays on the other pages. */
+    .lm-top .nav-end .nav-tab:first-child { display: none; }
+
+    .lm-scene { top: 66%; }
+    .lm-play { top: calc(66% + var(--u) * 100); }
+
+    .lm-badge {
+        right: auto;
+        left: 50%;
+        translate: -50% 0;
+        transform-origin: center bottom;
+        bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .lm-dare {
+        left: 20px;
+        right: 20px;
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+        max-width: none;
+        text-align: center;
+    }
+
+    .lm-footer .site-footer__legal-nav { font-size: 11px; }
+}
+
+@media (min-width: 769px) {
+    .lm-name br { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lm-top .menu, .lm-name span, .lm-tagline, .lm-square, .lm-play, .lm-badge, .lm-dare { animation: none; }
+    .lm-square { opacity: 0.86; }
+}
