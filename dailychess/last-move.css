@@ -102,7 +102,7 @@
 }
 
 .lm-piece {
-    z-index: 2;
+    z-index: 3;
     width: calc(var(--u) * 232);
     margin-left: calc(var(--u) * -118);
     margin-top: calc(var(--u) * -222);
@@ -120,7 +120,10 @@
     filter: drop-shadow(0 calc(var(--u) * 12) calc(var(--u) * 22) rgba(0, 0, 0, 0.14));
 }
 
+/* In front of the name, as in the App Store films (it used to pass behind the letters). The piece stays in front of the fingers. */
 .lm-away {
+    position: relative;
+    z-index: 2;
     will-change: transform, opacity;
 }
 
@@ -271,6 +274,8 @@
     }
 
     .lm-dare {
+        /* The hand passes in front of this too. */
+        z-index: 1;
         top: calc(17vw * 1.12 + 118px);
         bottom: auto;
         left: 20px;
