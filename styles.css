@@ -1170,10 +1170,15 @@ html.compact-top .title-row {
     color: inherit;
 }
 
-/* Phones: the other apps show as icons only. About moves to the footer line there. */
+/* Phones: just the switcher, centred, with the other apps as icons only. Download goes (the App Store button is on the
+   same screen) and About is the footer line's link. */
 @media (max-width: 640px) {
-    .nav-apps {
-        justify-self: start;
+    .nav--apps:has(.nav-apps) {
+        grid-template-columns: 1fr;
+    }
+
+    .nav--apps:has(.nav-apps) .nav-end {
+        display: none;
     }
 
     .nav-app {
@@ -1194,9 +1199,6 @@ html.compact-top .title-row {
         display: none;
     }
 
-    .nav--apps:has(.nav-app[aria-current]) .nav-end .nav-tab:first-child {
-        display: none;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {

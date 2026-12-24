@@ -7,15 +7,24 @@
 <meta name="description" content="A calm daily puzzle. Find the flowers without disturbing the stones, and grow a garden a day.">
 <meta property="og:title" content="Garden Sweeper: Daily Puzzle">
 <meta property="og:description" content="Can you grow today's garden without disturbing a stone?">
-<!-- Shows the app's banner in Safari once the App Store ID is known: <meta name="apple-itunes-app" content="app-id=APP_STORE_ID"> -->
+<meta property="og:image" content="https://studiostudio.store/images/garden-sweeper/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6845233120">
+<link rel="icon" href="/images/garden-sweeper/favicon-192.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!-- Dec 2026: matches the site now: white, the app switcher on top, the App Store button. It was on cream paper
+     (--paper #F5F1E8 to #EDE8DC) with "Coming soon to the App Store". -->
+<link rel="stylesheet" href="/styles.css?v=4">
 <style>
-  :root { --ink: #23272B; --soft: rgba(46,58,68,.6); --paper: #F5F1E8; --card: #EAE3D1; --stamp: #FFFDF8; }
+  :root { --ink: #23272B; --soft: rgba(0,0,0,.55); --paper: #FFFFFF; --card: #EAE3D1; --stamp: #FFFDF8; }
   * { box-sizing: border-box; margin: 0; }
-  body { min-height: 100svh; background: linear-gradient(var(--paper), #EDE8DC); color: var(--ink);
+  body { min-height: 100svh; background: var(--paper); color: var(--ink);
          font-family: "Instrument Serif", Georgia, serif; display: flex; align-items: center; justify-content: center;
-         padding: 32px 22px calc(32px + env(safe-area-inset-bottom)); }
+         padding: 84px 22px calc(32px + env(safe-area-inset-bottom)); }
+  .top { position: absolute; top: 0; left: 0; right: 0; padding: 10px 20px; display: flex; justify-content: center; line-height: 1; white-space: nowrap; }
   main { width: 100%; max-width: 380px; text-align: center; }
   .date { font: 600 11px/1 -apple-system, system-ui, sans-serif; letter-spacing: .22em; color: var(--soft); text-transform: uppercase; }
   .card { margin: 22px auto 26px; width: 240px; aspect-ratio: 2 / 3; background: var(--card); padding: 14px;
@@ -25,14 +34,15 @@
       radial-gradient(circle, var(--card) 4px, transparent 4.5px) -7px -7px / 14px 14px round, var(--stamp); }
   .stamp img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .foot { margin-top: 12px; font-size: 13px; color: var(--soft); font-style: italic; }
+  .small a, a.small { text-decoration: underline; text-underline-offset: .2em; }
+  .app-store-badge { margin-top: 28px; transform: scale(1.2); }
   h1 { font-weight: 400; font-size: 40px; line-height: 1.05; }
   p { margin-top: 10px; font-size: 19px; font-style: italic; color: var(--soft); }
-  .btn { display: block; margin-top: 26px; padding: 18px; border-radius: 999px; background: #111; color: #fff;
-         font: 500 18px -apple-system, system-ui, sans-serif; text-decoration: none; }
-  .small { margin-top: 14px; font: 500 14px -apple-system, system-ui, sans-serif; color: var(--soft); }
+  .small { margin-top: 18px; font: 500 14px -apple-system, system-ui, sans-serif; color: var(--soft); }
 </style>
 </head>
 <body>
+<nav class="top" aria-label="Apps"><span class="nav-apps"><a href="/" class="nav-app" aria-label="Last Move"><img src="/images/apps/last-move.webp" alt="" width="48" height="48"><span>Last Move</span></a><a href="/garden-sweeper.html" class="nav-app" aria-current="page" aria-label="Garden Sweeper"><i class="nav-app__pill"></i><img src="/images/apps/garden-sweeper.webp" alt="" width="48" height="48"><span>Garden Sweeper</span></a><a href="/spent.html" class="nav-app" aria-label="Spent"><img src="/images/apps/spent.webp" alt="" width="48" height="48"><span>Spent</span></a></span></nav>
 <main>
   <div class="date" id="date">Today's garden</div>
   <div class="card" aria-hidden="true">
@@ -41,8 +51,10 @@
   </div>
   <h1 id="title">A garden a day</h1>
   <p>Find the flowers without disturbing the stones. One calm puzzle, every day.</p>
-  <!-- Once the app is listed, make this a link: <a class="btn" href="APP_STORE_LINK">Plant today's garden</a> -->
-  <div class="btn" id="get">Coming soon to the App Store</div>
+  <a class="app-store-badge" id="get" href="https://apps.apple.com/app/id6845233120" aria-label="Download on the App Store">
+    <span class="app-store-badge__icon" aria-hidden="true"><img src="/assets/apple-logo.svg" alt=""></span>
+    <span class="app-store-badge__copy"><span class="app-store-badge__line">Download on the</span><span class="app-store-badge__store">App Store</span></span>
+  </a>
   <a class="small" id="open" href="dailygarden://" style="display:block">Already have it? Open the app</a>
   <div class="small"><a href="privacy/" style="color:inherit">Privacy</a> · <a href="terms/" style="color:inherit">Terms</a></div>
 </main>

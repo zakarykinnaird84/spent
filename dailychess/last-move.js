@@ -162,7 +162,7 @@ window.addEventListener("resize", () => {
     }
 
     const box = document.querySelector(".lm-dare");
-    const text = box.querySelector("p");
+    const text = box.querySelector(".lm-dare__line");
     const open = document.querySelectorAll("[data-open]");
     let link = "dailychess://invite?from=" + encodeURIComponent(from);
 
@@ -172,9 +172,10 @@ window.addEventListener("resize", () => {
         const beat = parseInt(q.get("beat") || "", 10);
         const who = from || "A friend";
         const s = Math.floor(beat / 100);
+        box.querySelector(".lm-dare__day").textContent = date;
         text.textContent = beat > 0
-            ? `${date}: ${who} found the mate in ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}. Can you beat it?`
-            : `${date}: ${who} found this mate. Can you?`;
+            ? `${who} found the mate in ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}. Can you beat it?`
+            : `${who} found this mate. Can you?`;
         link = "dailychess://d/" + day[0] + location.search;
     } else {
         text.textContent = `${from} invited you to play.`;
@@ -182,4 +183,6 @@ window.addEventListener("resize", () => {
 
     open.forEach((el) => { el.href = link; });
     box.hidden = false;
+    document.querySelector(".lm-open").hidden = false;
+    document.querySelector(".lm-top").classList.add("is-dare");
 })();

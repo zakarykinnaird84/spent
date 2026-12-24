@@ -172,23 +172,55 @@
     animation: nav-fade-in 0.8s var(--lm-ease) 1.6s both;
 }
 
-/* A friend's link: who sent it and the time to beat, bottom left. */
-.lm-dare {
+/* A friend's link: the day, who sent it and the time to beat, bottom left (under the name on phones). */
+.lm-dare,
+.lm-open {
     position: absolute;
     z-index: 5;
     left: var(--page-padding);
-    bottom: max(24px, calc(var(--u) * 60));
-    max-width: min(24em, 60vw);
-    font-family: "Instrument Serif", Georgia, serif;
-    font-size: clamp(20px, 2vw, 32px);
-    line-height: 1.1;
-    animation: nav-fade-in 0.8s var(--lm-ease) 1.6s both;
+    animation: nav-fade-in 0.8s var(--lm-ease) 1.1s both;
 }
 
-.lm-dare a {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 6px 0;
+.lm-dare[hidden],
+.lm-open[hidden],
+.lm-dare__day:empty {
+    display: none;
+}
+
+.lm-dare {
+    bottom: calc(max(24px, var(--u) * 60) + 26px);
+    max-width: 65vw;
+}
+
+.lm-dare__day {
+    margin-bottom: 8px;
+    font: 600 11px/1 Inter, -apple-system, sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.5);
+}
+
+/* Computers: the date sits on the line below, after "Open the app", clear of the squares. */
+@media (min-width: 769px) {
+    .lm-dare__day {
+        position: absolute;
+        top: 100%;
+        left: 226px;
+        margin: 13px 0 0;
+        white-space: nowrap;
+    }
+}
+
+.lm-dare__line {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: clamp(26px, calc(var(--u) * 52), 56px);
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+.lm-open {
+    bottom: max(20px, calc(var(--u) * 52));
+    padding: 4px 0;
     font: 500 14px/1.2 Inter, -apple-system, sans-serif;
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -239,10 +271,26 @@
     }
 
     .lm-dare {
+        top: calc(17vw * 1.12 + 118px);
+        bottom: auto;
         left: 20px;
         right: 20px;
-        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
         max-width: none;
+        text-align: center;
+    }
+
+    .lm-dare__line {
+        font-size: clamp(30px, 9vw, 52px);
+    }
+
+    /* Room for the dare under the name. */
+    .is-dare .lm-scene { top: 62%; }
+    .is-dare .lm-play { top: calc(62% + var(--u) * 100); }
+
+    .lm-open {
+        left: 0;
+        right: 0;
+        bottom: calc(86px + env(safe-area-inset-bottom, 0px));
         text-align: center;
     }
 
@@ -250,6 +298,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .lm-top .menu, .lm-name span, .lm-tagline, .lm-square, .lm-play, .lm-badge, .lm-dare { animation: none; }
+    .lm-top .menu, .lm-name span, .lm-tagline, .lm-square, .lm-play, .lm-badge, .lm-dare, .lm-open { animation: none; }
     .lm-square { opacity: 0.86; }
 }
